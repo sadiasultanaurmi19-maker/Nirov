@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="auth-container">
+        <h2>Welcome to Dashboard</h2>
+        <p id="userEmail"></p>
+        <button id="logoutBtn">Logout</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA23n4sXx3OSluwVt-62jgYcVAZbfg878M",
+            authDomain: "fir-54afe.firebaseapp.com",
+            projectId: "fir-54afe",
+            storageBucket: "fir-54afe.appspot.com",
+            messagingSenderId: "367019636657",
+            appId: "1:367019636657:web:281abb652cba8f669aaf90",
+            measurementId: "G-VJPHJMMZ7T"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const userEmail = document.getElementById("userEmail");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                userEmail.textContent = "Logged in as: " + user.email;
+            } else {
+                window.location.href = "index.html";
+            }
+        });
+
+        logoutBtn.addEventListener("click", async () => {
+            await signOut(auth);
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+
+</html>
